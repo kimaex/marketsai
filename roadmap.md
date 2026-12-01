@@ -10,7 +10,8 @@
 - [x] Listing comparisons, evidence-based savings and live currency quotes
 - [x] Account dashboard and wallet setup screen
 - [x] Spending/ranking tests: 15 targeted tests passed
-- [ ] Assign wallet owner — waiting for the registered account email
+- [x] Assign wallet owner to the registered account selected by the user
+- [ ] Connect supplied Celo address and enable real market x402 payments — requires wallet signing credentials, USDC funding, facilitator credentials and independent report recipient; supplied address has no CELO or USDC at the latest mainnet check
 - [ ] Real Celo payment and supplier delivery demonstration — waiting for dedicated wallet key, funding and a participating real supplier; no payment has been made
 - [ ] x402 settlement demonstration — waiting for facilitator credentials and independent report recipient; unconfirmed settlement keeps spend reserved
 - [ ] ERC-8004 registration/reputation — waiting for funded wallet and genuine onchain registration/reviews
