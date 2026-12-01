@@ -22,14 +22,22 @@ const NAV = [
   { to: "/marketplace", label: "Marketplace", short: "Market", icon: Store },
   { to: "/orders", label: "Orders", short: "Orders", icon: Package },
   { to: "/market", label: "Market intelligence", short: "Prices", icon: LineChart },
-  { to: "/supplier", label: "Supplier portal", short: "Supply", icon: Truck },
   { to: "/settings", label: "Wallet & controls", short: "Wallet", icon: Settings2 },
+] as const;
+
+const SUPPLIER_NAV = [
+  { to: "/supplier", label: "Supplier dashboard", short: "Home", icon: LayoutDashboard },
+  { to: "/supplier-products", label: "Products & inventory", short: "Products", icon: Store },
+  { to: "/supplier-orders", label: "Incoming orders", short: "Orders", icon: Package },
+  { to: "/supplier-business", label: "Business details", short: "Business", icon: Settings2 },
 ] as const;
 
 const MOBILE = ["/dashboard", "/agent", "/marketplace", "/orders", "/settings"];
 
 export function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const supplierMode = pathname.startsWith("/supplier");
+  const navigation = supplierMode ? SUPPLIER_NAV : NAV;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { user } = useAuthUser();
@@ -46,10 +54,14 @@ export function AppShell() {
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
         <div className="px-5 py-6">
           <Logo />
+          <div className="mt-5 grid grid-cols-2 gap-1" aria-label="Workspace">
+            <Button asChild variant={supplierMode ? "ghost" : "secondary"} size="sm"><Link to="/dashboard">Buyer</Link></Button>
+            <Button asChild variant={supplierMode ? "secondary" : "ghost"} size="sm"><Link to="/supplier">Supplier</Link></Button>
+          </div>
         </div>
         <nav className="flex-1 space-y-1 px-3">
-          {NAV.map((n) => {
-            const active = pathname.startsWith(n.to);
+          {navigation.map((n) => {
+            const active = pathname === n.to;
             return (
               <Link
                 key={n.to}
@@ -81,22 +93,15 @@ export function AppShell() {
       </aside>
 
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border bg-background/85 px-4 py-3 backdrop-blur lg:hidden">
-        <Link to="/dashboard" className="flex items-center gap-2">
+        <Link to={supplierMode ? "/supplier" : "/dashboard"} className="flex items-center gap-2">
           <LogoMark className="size-8" />
           <span className="font-display text-base font-bold">
             MarketMate <span className="text-gradient-primary">AI</span>
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <Button asChild variant="ghost" size="icon" aria-label="Market intelligence">
-            <Link to="/market">
-              <LineChart />
-            </Link>
-          </Button>
-          <Button asChild variant="ghost" size="icon" aria-label="Supplier portal">
-            <Link to="/supplier">
-              <Truck />
-            </Link>
+          <Button asChild variant="outline" size="sm">
+            <Link to={supplierMode ? "/dashboard" : "/supplier"}>{supplierMode ? <LayoutDashboard /> : <Truck />}{supplierMode ? "Buyer" : "Supplier"}</Link>
           </Button>
           <Button variant="ghost" size="icon" aria-label="Sign out" onClick={signOut}>
             <LogOut />
@@ -108,9 +113,9 @@ export function AppShell() {
         <Outlet />
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
-        {NAV.filter((n) => MOBILE.includes(n.to)).map((n) => {
-          const active = pathname.startsWith(n.to);
+      <nav className={cn("fixed inset-x-0 bottom-0 z-30 grid border-t border-border bg-sidebar/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden", supplierMode ? "grid-cols-4" : "grid-cols-5")}>
+        {navigation.filter((n) => supplierMode || MOBILE.includes(n.to)).map((n) => {
+          const active = pathname === n.to;
           return (
             <Link
               key={n.to}

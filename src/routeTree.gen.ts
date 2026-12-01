@@ -19,6 +19,9 @@ import { Route as AuthenticatedMarketplaceRouteImport } from './routes/_authenti
 import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
 import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedSupplierRouteImport } from './routes/_authenticated/supplier'
+import { Route as AuthenticatedSupplierBusinessRouteImport } from './routes/_authenticated/supplier-business'
+import { Route as AuthenticatedSupplierOrdersRouteImport } from './routes/_authenticated/supplier-orders'
+import { Route as AuthenticatedSupplierProductsRouteImport } from './routes/_authenticated/supplier-products'
 import { Route as ApiPublicAgentRegistrationRouteImport } from './routes/api/public/agent-registration'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicX402MarketReportRouteImport } from './routes/api/public/x402/market-report'
@@ -73,6 +76,24 @@ const AuthenticatedSupplierRoute = AuthenticatedSupplierRouteImport.update({
   path: '/supplier',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedSupplierBusinessRoute =
+  AuthenticatedSupplierBusinessRouteImport.update({
+    id: '/supplier-business',
+    path: '/supplier-business',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSupplierOrdersRoute =
+  AuthenticatedSupplierOrdersRouteImport.update({
+    id: '/supplier-orders',
+    path: '/supplier-orders',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSupplierProductsRoute =
+  AuthenticatedSupplierProductsRouteImport.update({
+    id: '/supplier-products',
+    path: '/supplier-products',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const ApiPublicAgentRegistrationRoute =
   ApiPublicAgentRegistrationRouteImport.update({
     id: '/api/public/agent-registration',
@@ -101,6 +122,9 @@ export interface FileRoutesByFullPath {
   '/orders': typeof AuthenticatedOrdersRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/supplier': typeof AuthenticatedSupplierRoute
+  '/supplier-business': typeof AuthenticatedSupplierBusinessRoute
+  '/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
+  '/supplier-products': typeof AuthenticatedSupplierProductsRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -115,6 +139,9 @@ export interface FileRoutesByTo {
   '/orders': typeof AuthenticatedOrdersRoute
   '/settings': typeof AuthenticatedSettingsRoute
   '/supplier': typeof AuthenticatedSupplierRoute
+  '/supplier-business': typeof AuthenticatedSupplierBusinessRoute
+  '/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
+  '/supplier-products': typeof AuthenticatedSupplierProductsRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -131,6 +158,9 @@ export interface FileRoutesById {
   '/_authenticated/orders': typeof AuthenticatedOrdersRoute
   '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/supplier': typeof AuthenticatedSupplierRoute
+  '/_authenticated/supplier-business': typeof AuthenticatedSupplierBusinessRoute
+  '/_authenticated/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
+  '/_authenticated/supplier-products': typeof AuthenticatedSupplierProductsRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -147,6 +177,9 @@ export interface FileRouteTypes {
     | '/orders'
     | '/settings'
     | '/supplier'
+    | '/supplier-business'
+    | '/supplier-orders'
+    | '/supplier-products'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -161,6 +194,9 @@ export interface FileRouteTypes {
     | '/orders'
     | '/settings'
     | '/supplier'
+    | '/supplier-business'
+    | '/supplier-orders'
+    | '/supplier-products'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -176,6 +212,9 @@ export interface FileRouteTypes {
     | '/_authenticated/orders'
     | '/_authenticated/settings'
     | '/_authenticated/supplier'
+    | '/_authenticated/supplier-business'
+    | '/_authenticated/supplier-orders'
+    | '/_authenticated/supplier-products'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -262,6 +301,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupplierRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/supplier-business': {
+      id: '/_authenticated/supplier-business'
+      path: '/supplier-business'
+      fullPath: '/supplier-business'
+      preLoaderRoute: typeof AuthenticatedSupplierBusinessRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/supplier-orders': {
+      id: '/_authenticated/supplier-orders'
+      path: '/supplier-orders'
+      fullPath: '/supplier-orders'
+      preLoaderRoute: typeof AuthenticatedSupplierOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/supplier-products': {
+      id: '/_authenticated/supplier-products'
+      path: '/supplier-products'
+      fullPath: '/supplier-products'
+      preLoaderRoute: typeof AuthenticatedSupplierProductsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/agent-registration': {
       id: '/api/public/agent-registration'
       path: '/api/public/agent-registration'
@@ -294,6 +354,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
   AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedSupplierRoute: typeof AuthenticatedSupplierRoute
+  AuthenticatedSupplierBusinessRoute: typeof AuthenticatedSupplierBusinessRoute
+  AuthenticatedSupplierOrdersRoute: typeof AuthenticatedSupplierOrdersRoute
+  AuthenticatedSupplierProductsRoute: typeof AuthenticatedSupplierProductsRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -304,6 +367,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
   AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedSupplierRoute: AuthenticatedSupplierRoute,
+  AuthenticatedSupplierBusinessRoute: AuthenticatedSupplierBusinessRoute,
+  AuthenticatedSupplierOrdersRoute: AuthenticatedSupplierOrdersRoute,
+  AuthenticatedSupplierProductsRoute: AuthenticatedSupplierProductsRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

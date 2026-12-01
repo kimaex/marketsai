@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep buyer and supplier workspaces on distinct named routes with workspace-specific navigation; workspace switching changes presentation, not permissions.
 - Use authenticated TanStack server functions for business mutations and bearer-verified public streaming routes for chat; this preserves session boundaries in the Worker runtime.
 - Keep supplier search, landed-cost ranking and spending checks in separate domain modules; pure financial rules have targeted tests.
 - Store one ongoing conversation per authenticated account in the database; client streaming is transient and saved responses restore after reload.

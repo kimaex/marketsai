@@ -11,11 +11,11 @@ import { Verification } from "./Marketplace";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export function SupplierPortal() {
+export function SupplierPortal({ view = "products" }: { view?: "products" | "orders" | "business" }) {
   const { data: a } = useSuspenseQuery(accountData);
   const qc = useQueryClient();
   const own = a.suppliers.find((s) => s.owner_id === a.user.id);
-  const [tab, setTab] = useState("products");
+  const tab = view;
   const [busy, setBusy] = useState(false);
   async function business(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -72,18 +72,10 @@ export function SupplierPortal() {
   return (
     <>
       <PageHeader
-        title="Supplier portal"
+        title={view === "products" ? "Products & inventory" : view === "orders" ? "Supplier orders" : "Supplier business"}
         subtitle={own?.business_name ?? "Register your business and start supplying."}
       />
       <div className="space-y-7 px-4 lg:px-8">
-        <div className="flex gap-2 border-b pb-3">
-          {["products", "orders", "business"].map((t) => (
-            <Button key={t} variant={tab === t ? "default" : "ghost"} onClick={() => setTab(t)}>
-              {t[0]?.toUpperCase()}
-              {t.slice(1)}
-            </Button>
-          ))}
-        </div>
         {!own || tab === "business" ? (
           <form onSubmit={business} className="max-w-2xl space-y-4">
             <div className="flex justify-between">
