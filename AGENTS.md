@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Save supplier payout addresses through owner-scoped authenticated functions and bind manual payment approval to the displayed recipient; this prevents unauthorized edits and unnoticed recipient changes.
 - Keep buyer and supplier workspaces on distinct named routes with workspace-specific navigation; workspace switching changes presentation, not permissions.
 - Use authenticated TanStack server functions for business mutations and bearer-verified public streaming routes for chat; this preserves session boundaries in the Worker runtime.
 - Keep supplier search, landed-cost ranking and spending checks in separate domain modules; pure financial rules have targeted tests.

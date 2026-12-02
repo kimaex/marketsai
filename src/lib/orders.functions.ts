@@ -3,15 +3,16 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canSupplierMove } from "./procurement";
 import type { Database } from "@/integrations/supabase/types";
+import { payoutAddressSchema } from "./supplier-payment";
 
 const idInput = z.object({ orderId: z.string().uuid() });
 
 export const approveAndPay = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => idInput.parse(d))
+  .inputValidator((d: unknown) => idInput.extend({ recipient: payoutAddressSchema }).parse(d))
   .handler(async ({ data, context }) => {
     const { executePayment } = await import("./orders.server");
-    return executePayment(context.userId, data.orderId, "owner");
+    return executePayment(context.userId, data.orderId, "owner", data.recipient);
   });
 
 export const refreshPayment = createServerFn({ method: "POST" })

@@ -2,7 +2,7 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { rankOffers, type OfferInput, type SupplierStats } from "./procurement";
 import { mentoQuotes, referenceRates } from "./celo.server";
-import { isEvmAddress } from "./celo";
+import { payoutAddressSchema } from "./supplier-payment";
 
 export async function supplierStats(supplierIds: string[]): Promise<Record<string, SupplierStats>> {
   const out: Record<string, SupplierStats> = {};
@@ -66,7 +66,7 @@ export async function loadOffers(query: string): Promise<OfferInput[]> {
       supplierState: s.state,
       supplierCity: s.city,
       verificationStatus: s.verification_status,
-      hasPayoutWallet: isEvmAddress(s.payout_wallet),
+      hasPayoutWallet: payoutAddressSchema.safeParse(s.payout_wallet).success,
       stats: stats[s.id] ?? { deliveredOrders: 0, onTimeDeliveries: 0, cancelledOrDeclined: 0, totalOrders: 0 },
     };
   });

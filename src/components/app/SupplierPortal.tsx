@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { toast } from "sonner";
 import { Plus, Save } from "lucide-react";
 import { accountData } from "@/lib/app-data";
 import { supabase } from "@/integrations/supabase/client";
-import { isEvmAddress } from "@/lib/celo";
+import { saveSupplierBusiness } from "@/lib/supplier.functions";
+import { SupplierPayout } from "./SupplierPayout";
 import { PageHeader } from "./AppShell";
 import { Orders } from "./Orders";
 import { Verification } from "./Marketplace";
@@ -17,31 +19,23 @@ export function SupplierPortal({ view = "products" }: { view?: "products" | "ord
   const own = a.suppliers.find((s) => s.owner_id === a.user.id);
   const tab = view;
   const [busy, setBusy] = useState(false);
+  const saveBusiness = useServerFn(saveSupplierBusiness);
   async function business(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const wallet = String(f.get("wallet") ?? "");
-    if (wallet && !isEvmAddress(wallet)) {
-      toast.error("Enter a valid Celo wallet address");
-      return;
-    }
     setBusy(true);
     const fields = {
       business_name: String(f.get("name")),
       state: String(f.get("state")),
       city: String(f.get("city")),
-      payout_wallet: wallet || null,
       cac_number: String(f.get("cac")) || null,
     };
-    const r = own
-      ? await supabase.from("suppliers").update(fields).eq("id", own.id)
-      : await supabase.from("suppliers").insert({ ...fields, owner_id: a.user.id });
-    setBusy(false);
-    if (r.error) toast.error(r.error.message);
-    else {
+    try {
+      await saveBusiness({ data: { ...fields, supplierId: own?.id ?? null } });
       toast.success("Business saved");
-      qc.invalidateQueries({ queryKey: ["account"] });
-    }
+      await qc.invalidateQueries({ queryKey: ["account"] });
+    } catch { toast.error("Could not save your supplier business"); }
+    finally { setBusy(false); }
   }
   async function product(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -76,6 +70,7 @@ export function SupplierPortal({ view = "products" }: { view?: "products" | "ord
         subtitle={own?.business_name ?? "Register your business and start supplying."}
       />
       <div className="space-y-7 px-4 lg:px-8">
+        {own && tab === "business" && <SupplierPayout supplierId={own.id} address={own.payout_wallet} />}
         {!own || tab === "business" ? (
           <form onSubmit={business} className="max-w-2xl space-y-4">
             <div className="flex justify-between">
@@ -87,12 +82,6 @@ export function SupplierPortal({ view = "products" }: { view?: "products" | "ord
               <Field name="state" label="State" value={own?.state ?? ""} />
               <Field name="city" label="City" value={own?.city ?? ""} />
             </div>
-            <Field
-              name="wallet"
-              label="Celo payout wallet"
-              value={own?.payout_wallet ?? ""}
-              required={false}
-            />
             <Field
               name="cac"
               label="CAC registration number (optional)"

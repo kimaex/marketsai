@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "./AppShell";
 import { Verification } from "./Marketplace";
 import { Orders } from "./Orders";
+import { SupplierPayout } from "./SupplierPayout";
 
 export function SupplierDashboard() {
   const { data: account } = useSuspenseQuery(accountData);
@@ -29,6 +30,7 @@ export function SupplierDashboard() {
           { label: "Paid sales", value: ngn(paid.reduce((sum, o) => sum + Number(o.total_ngn), 0)), icon: Store },
         ].map(item => <div key={item.label} className="rounded-lg border bg-card p-4"><item.icon className="mb-3 size-5 text-primary" /><p className="text-xs text-muted-foreground">{item.label}</p><p className="mt-2 break-words text-xl font-semibold">{item.value}</p></div>)}
       </section>
+      {business && <SupplierPayout supplierId={business.id} address={business.payout_wallet} />}
       <section><div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">Supplier orders</h2><Button asChild variant="ghost" size="sm"><Link to="/supplier-orders">View all<ArrowRight /></Link></Button></div><Orders supplier /></section>
     </div>
   </>;

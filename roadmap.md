@@ -1,5 +1,7 @@
 # MarketMate AI roadmap
 
+- [x] Supplier Celo receiving-address setup and buyer recipient confirmation; test-supplier saving/reload and buyer approval verified, invalid addresses and unauthorized payments blocked, 18 tests passed; real transfers still require funded agent-wallet setup
+
 - [x] Separate buyer and supplier dashboards with distinct navigation and supplier overview; signed-in mobile switching verified
 
 - [x] Navy/green design system, desktop app shell and phone navigation

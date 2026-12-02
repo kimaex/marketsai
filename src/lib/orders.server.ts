@@ -4,6 +4,7 @@ import { checkPayment, ngnToUsd, savingsVsAlternatives, type SpendingPolicy } fr
 import { isEvmAddress, PAY_TOKENS, type PayToken } from "./celo";
 import { searchAndRank } from "./market.server";
 import { ngnPerUsd, sendStablecoin, waitForTx } from "./celo.server";
+import { matchesApprovedRecipient, payoutAddressSchema } from "./supplier-payment";
 
 export async function loadPolicy(userId: string): Promise<SpendingPolicy> {
   const { data } = await supabaseAdmin.from("spending_policies").select("*").eq("owner_id", userId).maybeSingle();
@@ -118,7 +119,7 @@ export type PaymentOutcome =
   | { ok: true; txHash: string; orderId: string }
   | { ok: false; reason: string; blocks?: string[]; needsOwnerApproval?: boolean };
 
-export async function executePayment(userId: string, orderId: string, mode: "owner" | "autonomous"): Promise<PaymentOutcome> {
+export async function executePayment(userId: string, orderId: string, mode: "owner" | "autonomous", approvedRecipient?: string): Promise<PaymentOutcome> {
   if (!(await isWalletOwner(userId))) {
     return { ok: false, reason: "Only the agent wallet owner can authorize payments. Ownership must be assigned by the project owner." };
   }
@@ -127,6 +128,10 @@ export async function executePayment(userId: string, orderId: string, mode: "own
   if (order.status !== "proposed" && order.status !== "failed") return { ok: false, reason: `Order is already ${order.status}` };
   const supplier = order.suppliers as unknown as { id: string; business_name: string; payout_wallet: string | null };
   if (!isEvmAddress(supplier.payout_wallet)) return { ok: false, reason: "Supplier has no valid Celo payout wallet" };
+  if (!payoutAddressSchema.safeParse(supplier.payout_wallet).success) return { ok: false, reason: "Supplier has no valid Celo receiving address" };
+  if (mode === "owner" && (!approvedRecipient || !matchesApprovedRecipient(supplier.payout_wallet, approvedRecipient))) {
+    return { ok: false, reason: "Supplier receiving address changed. Refresh the order and approve the new address." };
+  }
 
   const policy = await loadPolicy(userId);
   const amountUsd = Number(order.total_usd);

@@ -12,7 +12,8 @@ import {
   supplierUpdateOrder,
 } from "@/lib/orders.functions";
 import { ngn, usd, dateTime, ORDER_STATUS_LABEL } from "@/lib/format";
-import { txUrl, shortHash } from "@/lib/celo";
+import { txUrl, shortHash, addressUrl } from "@/lib/celo";
+import { payoutAddressSchema } from "@/lib/supplier-payment";
 import { PageHeader } from "./AppShell";
 import { Empty } from "./Dashboard";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,11 @@ export function Orders({ supplier = false }: { supplier?: boolean }) {
             }
           />
         ) : (
-          orders.map((o) => (
+          orders.map((o) => {
+            const currentRecipient = a.suppliers.find(s => s.id === o.supplier_id)?.payout_wallet;
+            const recipient = a.transactions.find(t => t.order_id === o.id && ["reserved", "pending", "confirmed"].includes(t.status))?.to_address ?? currentRecipient;
+            const canPay = payoutAddressSchema.safeParse(currentRecipient).success;
+            return (
             <article key={o.id} className="rounded-lg border bg-card p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -116,6 +121,10 @@ export function Orders({ supplier = false }: { supplier?: boolean }) {
               {o.delivery_address && (
                 <p className="mt-3 text-sm text-muted-foreground">Delivery: {o.delivery_address}</p>
               )}
+              <div className="mt-3 text-sm">
+                <p className="text-muted-foreground">Supplier receiving address · Celo mainnet</p>
+                {recipient ? <a className="mt-1 inline-block break-all font-mono text-onchain" href={addressUrl(recipient)} target="_blank" rel="noreferrer">{recipient}</a> : <p className="mt-1 text-destructive">Supplier must save a Celo receiving address before payment.</p>}
+              </div>
               {o.payment_error && (
                 <p role="alert" className="mt-3 text-sm text-destructive">
                   {o.payment_error}
@@ -135,14 +144,15 @@ export function Orders({ supplier = false }: { supplier?: boolean }) {
                 {!supplier && ["proposed", "failed"].includes(o.status) && (
                   <>
                     <Button
-                      disabled={busy === o.id}
+                      disabled={busy === o.id || !canPay}
                       onClick={() => {
+                        if (!currentRecipient) return;
                         if (
                           window.confirm(
-                            `Authorize a real Celo mainnet payment of ${usd(o.total_usd)} ${o.pay_token} for ${o.order_number}?`,
+                            `Authorize a real Celo mainnet payment of ${usd(o.total_usd)} ${o.pay_token} for ${o.order_number} to ${currentRecipient}?`,
                           )
                         )
-                          action(o.id, () => pay({ data: { orderId: o.id } }));
+                          action(o.id, () => pay({ data: { orderId: o.id, recipient: currentRecipient } }));
                       }}
                     >
                       Approve & pay {usd(o.total_usd)}
@@ -208,7 +218,7 @@ export function Orders({ supplier = false }: { supplier?: boolean }) {
                 )}
               </div>
             </article>
-          ))
+          ); })
         )}
       </div>
     </>
