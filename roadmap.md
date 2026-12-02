@@ -1,6 +1,6 @@
 # MarketMate AI roadmap
 
-- [ ] Separate buyer and supplier dashboards with distinct navigation and supplier overview
+- [x] Separate buyer and supplier dashboards with distinct navigation and supplier overview; signed-in mobile switching verified
 
 - [x] Navy/green design system, desktop app shell and phone navigation
 - [x] Sign-in screens, profiles and authenticated account access
