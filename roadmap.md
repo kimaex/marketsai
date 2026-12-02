@@ -1,5 +1,7 @@
 # MarketMate AI roadmap
 
+- [x] Fix only selected supplier contact and raw price-history access findings; separate test accounts verified owner access, blocked buyer reads/edits, safe directory and market reports; quick rescan confirms both absent, 20 tests passed
+
 - [x] Supplier Celo receiving-address setup and buyer recipient confirmation; test-supplier saving/reload and buyer approval verified, invalid addresses and unauthorized payments blocked, 18 tests passed; real transfers still require funded agent-wallet setup
 
 - [x] Separate buyer and supplier dashboards with distinct navigation and supplier overview; signed-in mobile switching verified

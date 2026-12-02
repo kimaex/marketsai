@@ -15,6 +15,13 @@
       "when": 1795737810459,
       "tag": "0001_secure_wallet_claim",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796193913658,
+      "tag": "0002_protect_supplier_details_and_price_history",
+      "breakpoints": true
     }
   ]
 }

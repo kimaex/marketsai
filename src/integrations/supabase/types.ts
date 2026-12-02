@@ -25,6 +25,7 @@ export type Database = {
           tx_hash: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           agent_address?: string | null
           agent_id?: string | null
@@ -53,15 +54,16 @@ export type Database = {
           created_at: string
           id: string
           owner_id: string
-          parts: Json
+          parts: NonNullable<Json>
           role: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
           id?: string
           owner_id: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role: string
         }
         Update: {
@@ -69,7 +71,7 @@ export type Database = {
           created_at?: string
           id?: string
           owner_id?: string
-          parts?: Json
+          parts?: NonNullable<Json>
           role?: string
         }
         Relationships: []
@@ -84,6 +86,7 @@ export type Database = {
           order_id: string
           tx_hash: string | null
         }
+        ComputedFields: never
         Insert: {
           actor?: string
           created_at?: string
@@ -118,7 +121,7 @@ export type Database = {
           approved_at: string | null
           buyer_id: string
           buyer_note: string | null
-          comparison: Json
+          comparison: NonNullable<Json>
           confirmed_at: string | null
           created_at: string
           delivered_at: string | null
@@ -148,12 +151,13 @@ export type Database = {
           unit_price_ngn: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           approval_mode?: string
           approved_at?: string | null
           buyer_id: string
           buyer_note?: string | null
-          comparison?: Json
+          comparison?: NonNullable<Json>
           confirmed_at?: string | null
           created_at?: string
           delivered_at?: string | null
@@ -188,7 +192,7 @@ export type Database = {
           approved_at?: string | null
           buyer_id?: string
           buyer_note?: string | null
-          comparison?: Json
+          comparison?: NonNullable<Json>
           confirmed_at?: string | null
           created_at?: string
           delivered_at?: string | null
@@ -246,6 +250,7 @@ export type Database = {
           unit: string
           unit_price_ngn: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           id?: string
@@ -294,6 +299,7 @@ export type Database = {
           unit_price_ngn: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           category?: string
@@ -351,6 +357,7 @@ export type Database = {
           state: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_name?: string | null
           business_type?: string | null
@@ -392,6 +399,7 @@ export type Database = {
           x402_enabled: boolean
           x402_max_per_call_usd: number
         }
+        ComputedFields: never
         Insert: {
           approved_supplier_ids?: string[]
           approved_tokens?: string[]
@@ -442,6 +450,7 @@ export type Database = {
           verification_status: string
           verified_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           business_name: string
@@ -489,6 +498,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -520,6 +530,7 @@ export type Database = {
           tx_hash: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           amount_usd: number
@@ -568,7 +579,7 @@ export type Database = {
     }
     Functions: {
       can_see_order: { Args: { _order_id: string }; Returns: boolean }
-      claim_agent_wallet: { Args: never; Returns: boolean }
+      claim_agent_wallet: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -591,7 +602,26 @@ export type Database = {
         }
         Returns: string
       }
-      wallet_owner_exists: { Args: never; Returns: boolean }
+      supplier_directory: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          business_name: string
+          city: string
+          country: string
+          created_at: string
+          description: string
+          id: string
+          owner_id: string
+          payout_wallet: string
+          state: string
+          updated_at: string
+          verification_status: string
+        }[]
+      }
+      wallet_owner_exists: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "wallet_owner" | "admin"

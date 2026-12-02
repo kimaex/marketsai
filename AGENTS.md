@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application architecture
+- Keep raw supplier records and price history owner-readable; use an authenticated safe-field directory for marketplace browsing and server-generated aggregates for market trends, so private contacts and historical rows stay protected.
 - Save supplier payout addresses through owner-scoped authenticated functions and bind manual payment approval to the displayed recipient; this prevents unauthorized edits and unnoticed recipient changes.
 - Keep buyer and supplier workspaces on distinct named routes with workspace-specific navigation; workspace switching changes presentation, not permissions.
 - Use authenticated TanStack server functions for business mutations and bearer-verified public streaming routes for chat; this preserves session boundaries in the Worker runtime.
