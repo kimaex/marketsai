@@ -1,5 +1,7 @@
 # MarketMate AI roadmap
 
+
+- [x] Buyer Celo deposit panel on dashboard and supplier exchange-withdrawal guidance (direct payouts to a Celo exchange deposit address); phone check passed
 - [x] Fix only selected supplier contact and raw price-history access findings; separate test accounts verified owner access, blocked buyer reads/edits, safe directory and market reports; quick rescan confirms both absent, 20 tests passed
 
 - [x] Supplier Celo receiving-address setup and buyer recipient confirmation; test-supplier saving/reload and buyer approval verified, invalid addresses and unauthorized payments blocked, 18 tests passed; real transfers still require funded agent-wallet setup

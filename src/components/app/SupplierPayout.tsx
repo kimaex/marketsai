@@ -21,6 +21,11 @@ export function SupplierPayout({ supplierId, address }: { supplierId: string; ad
       <span className={valid ? "text-sm text-primary" : "text-sm text-muted-foreground"}>{valid ? "Address saved" : "Address required"}</span>
     </div>
     <p className="mb-4 text-sm text-muted-foreground">Celo mainnet · USDC, USDT or USDm. Payments go to this address after buyer authorization.</p>
+    <div className="mb-4 rounded-md border bg-background p-4 text-sm">
+      <p className="font-semibold">Withdraw straight to an exchange</p>
+      <p className="mt-1 text-muted-foreground">In your exchange, open Deposit, choose USDC (or USDT) and select the <strong className="text-foreground">Celo</strong> network. Paste that deposit address below. Future buyer payments land directly in your exchange account. MarketMate never holds your money.</p>
+      <p className="mt-2 text-xs text-warning">Only use it if your exchange lists the Celo network for that token, and asks for no memo or tag; otherwise use your own Celo wallet.</p>
+    </div>
     <form onSubmit={async event => {
       event.preventDefault();
       const result = payoutAddressSchema.safeParse(new FormData(event.currentTarget).get("address"));

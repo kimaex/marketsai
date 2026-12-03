@@ -18,6 +18,7 @@ import { ngn, usd, dateTime, ORDER_STATUS_LABEL } from "@/lib/format";
 import { txUrl, shortHash } from "@/lib/celo";
 import { PageHeader } from "./AppShell";
 import { LogoMark } from "./Logo";
+import { BuyerDeposit } from "./BuyerDeposit";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -105,6 +106,7 @@ export function Dashboard() {
             </div>
           ))}
         </div>
+        <BuyerDeposit />
         {!a.suppliers.length && (
           <section className="flex flex-col gap-3 border-b pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
