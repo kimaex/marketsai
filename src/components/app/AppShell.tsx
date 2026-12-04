@@ -1,4 +1,4 @@
-import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useNavigate, useRouteContext, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Bot,
@@ -8,7 +8,6 @@ import {
   Package,
   Settings2,
   Store,
-  Truck,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Logo, LogoMark } from "./Logo";
@@ -36,7 +35,8 @@ const MOBILE = ["/dashboard", "/agent", "/marketplace", "/orders", "/settings"];
 
 export function AppShell() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const supplierMode = pathname.startsWith("/supplier");
+  const { accountType } = useRouteContext({ from: "/_authenticated" });
+  const supplierMode = accountType === "supplier";
   const navigation = supplierMode ? SUPPLIER_NAV : NAV;
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -49,15 +49,14 @@ export function AppShell() {
     navigate({ to: "/auth", search: { redirect: undefined }, replace: true });
   }
 
+  if (!accountType) return <Outlet />;
+
   return (
     <div className="min-h-screen bg-background">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-sidebar-border bg-sidebar lg:flex">
         <div className="px-5 py-6">
           <Logo />
-          <div className="mt-5 grid grid-cols-2 gap-1" aria-label="Workspace">
-            <Button asChild variant={supplierMode ? "ghost" : "secondary"} size="sm"><Link to="/dashboard">Buyer</Link></Button>
-            <Button asChild variant={supplierMode ? "secondary" : "ghost"} size="sm"><Link to="/supplier">Supplier</Link></Button>
-          </div>
+          <p className="mt-4 text-xs font-medium text-muted-foreground">{supplierMode ? "Supplier account" : "Buyer account"}</p>
         </div>
         <nav className="flex-1 space-y-1 px-3">
           {navigation.map((n) => {
@@ -100,9 +99,6 @@ export function AppShell() {
           </span>
         </Link>
         <div className="flex items-center gap-1">
-          <Button asChild variant="outline" size="sm">
-            <Link to={supplierMode ? "/dashboard" : "/supplier"}>{supplierMode ? <LayoutDashboard /> : <Truck />}{supplierMode ? "Buyer" : "Supplier"}</Link>
-          </Button>
           <Button variant="ghost" size="icon" aria-label="Sign out" onClick={signOut}>
             <LogOut />
           </Button>

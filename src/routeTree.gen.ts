@@ -22,6 +22,7 @@ import { Route as AuthenticatedSupplierRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedSupplierBusinessRouteImport } from './routes/_authenticated/supplier-business'
 import { Route as AuthenticatedSupplierOrdersRouteImport } from './routes/_authenticated/supplier-orders'
 import { Route as AuthenticatedSupplierProductsRouteImport } from './routes/_authenticated/supplier-products'
+import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as ApiPublicAgentRegistrationRouteImport } from './routes/api/public/agent-registration'
 import { Route as ApiPublicChatRouteImport } from './routes/api/public/chat'
 import { Route as ApiPublicX402MarketReportRouteImport } from './routes/api/public/x402/market-report'
@@ -94,6 +95,11 @@ const AuthenticatedSupplierProductsRoute =
     path: '/supplier-products',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedWelcomeRoute = AuthenticatedWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const ApiPublicAgentRegistrationRoute =
   ApiPublicAgentRegistrationRouteImport.update({
     id: '/api/public/agent-registration',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/supplier-business': typeof AuthenticatedSupplierBusinessRoute
   '/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
   '/supplier-products': typeof AuthenticatedSupplierProductsRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByTo {
   '/supplier-business': typeof AuthenticatedSupplierBusinessRoute
   '/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
   '/supplier-products': typeof AuthenticatedSupplierProductsRoute
+  '/welcome': typeof AuthenticatedWelcomeRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -161,6 +169,7 @@ export interface FileRoutesById {
   '/_authenticated/supplier-business': typeof AuthenticatedSupplierBusinessRoute
   '/_authenticated/supplier-orders': typeof AuthenticatedSupplierOrdersRoute
   '/_authenticated/supplier-products': typeof AuthenticatedSupplierProductsRoute
+  '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/api/public/agent-registration': typeof ApiPublicAgentRegistrationRoute
   '/api/public/chat': typeof ApiPublicChatRoute
   '/api/public/x402/market-report': typeof ApiPublicX402MarketReportRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
     | '/supplier-business'
     | '/supplier-orders'
     | '/supplier-products'
+    | '/welcome'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/supplier-business'
     | '/supplier-orders'
     | '/supplier-products'
+    | '/welcome'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -215,6 +226,7 @@ export interface FileRouteTypes {
     | '/_authenticated/supplier-business'
     | '/_authenticated/supplier-orders'
     | '/_authenticated/supplier-products'
+    | '/_authenticated/welcome'
     | '/api/public/agent-registration'
     | '/api/public/chat'
     | '/api/public/x402/market-report'
@@ -322,6 +334,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedSupplierProductsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/welcome': {
+      id: '/_authenticated/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof AuthenticatedWelcomeRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/api/public/agent-registration': {
       id: '/api/public/agent-registration'
       path: '/api/public/agent-registration'
@@ -357,6 +376,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedSupplierBusinessRoute: typeof AuthenticatedSupplierBusinessRoute
   AuthenticatedSupplierOrdersRoute: typeof AuthenticatedSupplierOrdersRoute
   AuthenticatedSupplierProductsRoute: typeof AuthenticatedSupplierProductsRoute
+  AuthenticatedWelcomeRoute: typeof AuthenticatedWelcomeRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -370,6 +390,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedSupplierBusinessRoute: AuthenticatedSupplierBusinessRoute,
   AuthenticatedSupplierOrdersRoute: AuthenticatedSupplierOrdersRoute,
   AuthenticatedSupplierProductsRoute: AuthenticatedSupplierProductsRoute,
+  AuthenticatedWelcomeRoute: AuthenticatedWelcomeRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =

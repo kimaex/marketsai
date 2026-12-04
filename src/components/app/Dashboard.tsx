@@ -9,7 +9,6 @@ import {
   TrendingUp,
   ShoppingBag,
   ShieldCheck,
-  Store,
   CircleDollarSign,
 } from "lucide-react";
 import { accountData } from "@/lib/app-data";
@@ -107,21 +106,6 @@ export function Dashboard() {
           ))}
         </div>
         <BuyerDeposit />
-        {!a.suppliers.length && (
-          <section className="flex flex-col gap-3 border-b pb-6 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h2 className="text-lg font-bold">Your market starts with real suppliers</h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                No supplier listings yet. Invite a supplier to register their business and products.
-              </p>
-            </div>
-            <Button asChild variant="outline">
-              <Link to="/supplier">
-                <Store /> Register a supplier
-              </Link>
-            </Button>
-          </section>
-        )}
         <div className="grid gap-8 xl:grid-cols-[1.4fr_1fr]">
           <section>
             <div className="mb-4 flex items-center justify-between">

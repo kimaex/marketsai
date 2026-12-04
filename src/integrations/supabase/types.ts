@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      account_types: {
+        Row: {
+          created_at: string
+          kind: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          kind: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          kind?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       agent_identity: {
         Row: {
           agent_address: string | null
@@ -579,6 +598,7 @@ export type Database = {
     }
     Functions: {
       can_see_order: { Args: { _order_id: string }; Returns: boolean }
+      choose_account_type: { Args: { _kind: string }; Returns: string }
       claim_agent_wallet: { Args: Record<PropertyKey, never>; Returns: boolean }
       has_role: {
         Args: {

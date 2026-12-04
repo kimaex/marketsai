@@ -51,6 +51,7 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
   const [business, setBusiness] = useState("");
+  const [kind, setKind] = useState<"buyer" | "supplier">("buyer");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
 
@@ -72,7 +73,7 @@ function AuthPage() {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin + "/dashboard", data: { full_name: fullName, business_name: business } },
+          options: { emailRedirectTo: window.location.origin + "/dashboard", data: { full_name: fullName, business_name: business, account_type: kind } },
         });
         if (error) throw error;
         if (!data.session) setSent(true);
@@ -119,7 +120,7 @@ function AuthPage() {
           ) : (
             <>
               <h1 className="text-2xl font-bold">{mode === "signin" ? "Welcome back" : "Create your business account"}</h1>
-              <p className="mt-1 text-sm text-muted-foreground">{mode === "signin" ? "Sign in to your procurement agent." : "Buyers and suppliers use the same account."}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{mode === "signin" ? "Sign in to your procurement agent." : "Choose buyer or supplier. This can't be changed later."}</p>
               <div className="mt-6 grid gap-2">
                 <Button type="button" variant="subtle" className="h-11" onClick={() => oauth("google")}><GoogleG /> Continue with Google</Button>
                 <Button type="button" variant="subtle" className="h-11" onClick={() => oauth("lovable")}><LovableMark /> Continue with Lovable</Button>
@@ -128,6 +129,13 @@ function AuthPage() {
               <form onSubmit={submit} className="space-y-3">
                 {mode === "signup" && (
                   <>
+                    <fieldset className="space-y-1.5"><legend className="text-sm font-medium">Account type</legend>
+                      <div className="grid grid-cols-2 gap-2">
+                        {(["buyer", "supplier"] as const).map((k) => (
+                          <Button key={k} type="button" variant={kind === k ? "secondary" : "outline"} aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "buyer" ? "Buyer" : "Supplier"}</Button>
+                        ))}
+                      </div>
+                    </fieldset>
                     <div className="space-y-1.5"><Label htmlFor="fn">Your name</Label><Input id="fn" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Amaka Okafor" required /></div>
                     <div className="space-y-1.5"><Label htmlFor="bn">Business name</Label><Input id="bn" value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Okafor Family Supermarket" required /></div>
                   </>

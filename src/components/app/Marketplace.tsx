@@ -100,7 +100,7 @@ export function Marketplace() {
           <Empty
             icon={Store}
             title="The market is ready for suppliers"
-            text="Only real supplier listings appear here. Register a supplier business to add products."
+            text="Only real supplier listings appear here. Products show up once suppliers list them."
           />
         ) : results ? (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

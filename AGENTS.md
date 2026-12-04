@@ -38,3 +38,4 @@ use the editor.
 - Store one ongoing conversation per authenticated account in the database; client streaming is transient and saved responses restore after reload.
 - Restrict the dedicated project agent wallet to a server-provisioned wallet-owner role; never let users self-assign ownership.
 - Reserve spending before signing, and retain uncertain broadcasts as pending with retries blocked; unknown outcomes must never release spending capacity.
+- Each account is permanently a buyer or a supplier (public.account_types, set once via choose_account_type); the _authenticated guard redirects each type to its own workspace and only supplier accounts may create supplier businesses.
